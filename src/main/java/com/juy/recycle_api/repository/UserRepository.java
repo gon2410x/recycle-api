@@ -1,5 +1,6 @@
-package com.juy.recycle_api.domain;
+package com.juy.recycle_api.repository;
 
+import com.juy.recycle_api.domain.User;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.rest.core.annotation.RepositoryRestResource;
 

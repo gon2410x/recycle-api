@@ -28,14 +28,13 @@ public class AuthenticationFilter extends OncePerRequestFilter {
         // Get token from the Authorization header
         String jws = request.getHeader(HttpHeaders.AUTHORIZATION);
         if (jws != null) {
-        // Verify token and get user
-            String user = jwtService.getAuthUser(request);
+            // Verify token and get Authentication object with user and roles
+            Authentication authentication = jwtService.getAuthUser(request);
 
-        // Authenticate
-            Authentication authentication = new UsernamePasswordAuthenticationToken(user, null,
-                                                    java.util.Collections.emptyList());
-            SecurityContextHolder.getContext().setAuthentication(authentication);
-
+            // Authenticate if authentication object is not null
+            if (authentication != null) {
+                SecurityContextHolder.getContext().setAuthentication(authentication);
+            }
         }
         filterChain.doFilter(request, response);
     }

@@ -1,8 +1,7 @@
-package com.juy.recycle_api.web;
+package com.juy.recycle_api.web.controllers;
 
-import com.juy.recycle_api.domain.Department;
 import com.juy.recycle_api.domain.Location;
-import com.juy.recycle_api.domain.LocationRepository;
+import com.juy.recycle_api.repository.LocationRepository;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -27,7 +26,7 @@ public class LocationController {
 
 
 	@CrossOrigin(origins = "http://localhost:5173")
-	@GetMapping("api/locations/a/{department_name}")
+	@GetMapping("/locations/{department_name}")
 	public Iterable<Location> getAllLocationOfADepartment(@PathVariable String department_name){
 		return repository.findAllLocationOfADepartment(department_name);
 	}

@@ -1,9 +1,8 @@
-package com.juy.recycle_api.domain;
+package com.juy.recycle_api.repository;
 
+import com.juy.recycle_api.domain.Container_type;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.rest.core.annotation.RepositoryRestResource;
-
-import java.util.List;
 
 @RepositoryRestResource(exported = false)
 public interface ContainerTypeRepository extends CrudRepository<Container_type, Long> {

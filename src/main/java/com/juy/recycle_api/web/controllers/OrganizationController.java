@@ -1,27 +1,28 @@
-package com.juy.recycle_api.web;
+package com.juy.recycle_api.web.controllers;
 
-import com.juy.recycle_api.domain.Container;
 import com.juy.recycle_api.domain.Organization;
-import com.juy.recycle_api.domain.OrganizationRepository;
+import com.juy.recycle_api.repository.OrganizationRepository;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 public class OrganizationController {
-    private OrganizationRepository organizationRepositor;
+    private final OrganizationRepository organizationRepository;
 
 
     public OrganizationController(OrganizationRepository organizationRepositor) {
-        this.organizationRepositor = organizationRepositor;
+        this.organizationRepository = organizationRepositor;
     }
 
     @CrossOrigin(origins = "http://localhost:5173")
-    @GetMapping("api/organizations-all")
-    public Iterable<Organization> getOrganization() {
-        return organizationRepositor.findAll();
+    @GetMapping("/organizations")
+    public Iterable<Organization> getAllOrganizations() {
+        return organizationRepository.findAll();
     }
 
     @CrossOrigin(origins =  "http://localhost:5173")
-    @PostMapping("api/organizations/register")
+    @PostMapping("/organizations/register")
+    @PreAuthorize("hasRole('ADMIN')")
     public Organization createOrganization(@RequestBody Organization organization){
 
         final String organizationName = organization.getOrganization_name();
@@ -32,15 +33,14 @@ public class OrganizationController {
         final String department = organization.getLocation().getDepartment().getDepartment_name();
         final String province = organization.getLocation().getDepartment().getProvince().getProvince_name();
 
-        Long id_location = organizationRepositor.findLocationByProvinceByDepartmentByLocation(province, department, location);
+        Long id_location = organizationRepository.findLocationByProvinceByDepartmentByLocation(province, department, location);
         organization.getLocation().getDepartment().getProvince().setProvince_name(null);
         organization.getLocation().getDepartment().setDepartment_name(null);
         organization.getLocation().setLocation_name(null);
         organization.getLocation().setId_location(id_location);
 
-        return organizationRepositor.save(organization);
+        return organizationRepository.save(organization);
 
-//        System.out.println(organizationName+organizationType+email+phone+location+department+province+":"+id_location);
 //        return organization;
     }
 }

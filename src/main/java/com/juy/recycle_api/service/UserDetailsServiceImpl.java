@@ -1,7 +1,7 @@
 package com.juy.recycle_api.service;
 
 import com.juy.recycle_api.domain.User;
-import com.juy.recycle_api.domain.UserRepository;
+import com.juy.recycle_api.repository.UserRepository;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -30,10 +30,10 @@ public class UserDetailsServiceImpl implements UserDetailsService {
             builder = org.springframework.security.core.userdetails.User.withUsername(user);
             builder.password(currentUser.getPassword());
             builder.roles(currentUser.getRol().getRol());
+//            builder.roles("USER");
         }else{
             throw  new UsernameNotFoundException("User not found.");
         }
-
         return builder.build();
     }
 }

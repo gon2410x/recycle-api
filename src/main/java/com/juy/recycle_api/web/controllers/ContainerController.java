@@ -1,29 +1,26 @@
-package com.juy.recycle_api.web;
+package com.juy.recycle_api.web.controllers;
 
 import com.juy.recycle_api.domain.Container;
-import com.juy.recycle_api.domain.ContainerRepository;
+import com.juy.recycle_api.repository.ContainerRepository;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 
 @RestController
+@RequestMapping()
 public class ContainerController {
 
 	private final ContainerRepository containerRepository;
 
 	public ContainerController(ContainerRepository container) {
+		super();
 		this.containerRepository = container;
 	}
 
 	@CrossOrigin(origins = "http://localhost:5173")
-	@GetMapping("api/containers-all")
-	public Iterable<Container> getContainers() {
-		return containerRepository.findAll();
-	}
-
-	@CrossOrigin(origins = "http://localhost:5173")
-	@GetMapping("api/containers/search")
-	public Iterable<Container> getContainers2(
+	@GetMapping("/containers/search")
+	public Iterable<Container> getContainers(
 			@RequestParam String province,
 			@RequestParam String department,
 			@RequestParam String location,
@@ -32,7 +29,8 @@ public class ContainerController {
 	}
 
 	@CrossOrigin(origins = "http://localhost:5173")
-	@PostMapping("api/containers/register")
+	@PostMapping("/containers/register")
+	@PreAuthorize("hasRole('ADMIN')")
 	public Container createContainer(@RequestBody Container container) {
 
 		final String residue = container.getContainer_type().getResiduo();
@@ -56,9 +54,6 @@ public class ContainerController {
 		container.getLocation().setLocation_name(null);
 		container.getLocation().setId_location(id_location);
 
-//		container.getContainer_type().setResiduo("naddaaaa!");
 		return containerRepository.save(container);
-
-//		return container;
 	}
 }

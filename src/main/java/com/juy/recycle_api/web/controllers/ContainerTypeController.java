@@ -1,8 +1,6 @@
-package com.juy.recycle_api.web;
+package com.juy.recycle_api.web.controllers;
 
-import com.juy.recycle_api.domain.Container;
-import com.juy.recycle_api.domain.ContainerRepository;
-import com.juy.recycle_api.domain.ContainerTypeRepository;
+import com.juy.recycle_api.repository.ContainerTypeRepository;
 import com.juy.recycle_api.domain.Container_type;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,8 +16,8 @@ public class ContainerTypeController {
     }
 
     @CrossOrigin(origins = "http://localhost:5173")
-    @GetMapping("api/container_types")
-    public Iterable<Container_type> getContainers() {
+    @GetMapping("/container_types")
+    public Iterable<Container_type> getAllContainers() {
         return containerTypeRepository.findAll();
     }
 }

@@ -1,11 +1,9 @@
-package com.juy.recycle_api.web;
+package com.juy.recycle_api.web.controllers;
 
-import com.juy.recycle_api.domain.Department;
 import com.juy.recycle_api.domain.Province;
-import com.juy.recycle_api.domain.ProvinceRepository;
+import com.juy.recycle_api.repository.ProvinceRepository;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -21,8 +19,8 @@ public class ProvinceController {
 
 
 	@CrossOrigin(origins = "http://localhost:5173") // Permite CORS solo para este método
-	@GetMapping("/api/provinces")
-	public Iterable<Province> getProvinces(){
+	@GetMapping("/provinces")
+	public Iterable<Province> getAllProvinces(){
 		return repository.findAll();
 	}
 
