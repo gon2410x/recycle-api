@@ -15,11 +15,23 @@ public class Organization {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id_organization;
 
+//	@Column(name = "organization_name")
 	private String organization_name;
 	private String phone;
 	private String email;
 	private String organization_type;
 
+	public Organization() {
+	}
+
+	public Organization(String organization_name, String phone, String email, String organization_type, Location location) {
+		super();
+		this.organization_name = organization_name;
+		this.phone = phone;
+		this.email = email;
+		this.organization_type = organization_type;
+		this.location = location;
+	}
 
 	@ManyToOne(fetch = FetchType.EAGER)
 	@JoinColumn(name = "location")

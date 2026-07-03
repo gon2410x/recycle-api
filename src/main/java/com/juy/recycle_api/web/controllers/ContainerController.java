@@ -20,6 +20,7 @@ public class ContainerController {
 
 	@CrossOrigin(origins = "http://localhost:5173")
 	@GetMapping("/containers/search")
+	@PreAuthorize("hasAnyRole('USER', 'ADMIN')")
 	public Iterable<Container> getContainers(
 			@RequestParam String province,
 			@RequestParam String department,
