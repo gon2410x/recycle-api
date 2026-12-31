@@ -15,10 +15,7 @@ public interface DepartmentRepository extends CrudRepository<Department, Long>{
 
 //    @Query(value = "SELECT e.department_name FROM department e JOIN paises p ON e.pais_id = p.id WHERE p.pais_name = :paisName", nativeQuery = true)
 
-    final String query = "SELECT * FROM department " +
-                         "JOIN province ON province = id_province " +
-                         "WHERE province_name = :provinceName";
-    @Query(value = query, nativeQuery = true)
-    List<Department> findAllDepartmentsOfAProvince(@Param("provinceName") String provinceName);
+    @Query("SELECT d FROM Department d WHERE d.province.id_province = :provinceId")
+    List<Department> findAllDepartmentsByProvinceId(@Param("provinceId") Long provinceId);
 
 }

@@ -11,6 +11,6 @@ import java.util.List;
 @RepositoryRestResource(exported = false)
 public interface LocationRepository extends CrudRepository<Location, Long> {
 
-    @Query(value = "SELECT * FROM location JOIN department ON department = id_department WHERE department_name = :departmentName", nativeQuery = true)
-    List<Location> findAllLocationOfADepartment(@Param("departmentName") String departmentName);
+    @Query("SELECT l FROM Location l WHERE l.department.id_department = :departmentId")
+    List<Location> findAllLocationOfADepartment(@Param("departmentId") Long departmentId);
 }
